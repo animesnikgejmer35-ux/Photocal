@@ -48,8 +48,11 @@ private fun PhotoCalcApp() {
                     history = (listOf("$expression = $result") + history).distinct().take(40)
                 }
                 .onFailure { result = "Ошибка в выражении" }
-            else -> expression = if (expression == "0" && key !in listOf(".", "+", "-", "×", "÷", "%"))
-                key else expression + key
+            else -> {
+                val token = if (key == "√(") "sqrt(" else key
+                expression = if (expression == "0" && token !in listOf(".", "+", "-", "×", "÷", "%"))
+                    token else expression + token
+            }
         }
     }
 
